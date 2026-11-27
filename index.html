@@ -966,6 +966,7 @@
     }
 
     .question-passage {
+      white-space: pre-line;
       background: rgba(11, 19, 38, 0.85);
       border-left: 4px solid var(--gold-accent);
       padding: 1.1rem 1.3rem;
@@ -1174,7 +1175,7 @@
           </p>
           <div class="hero-stats">
             <div class="stat-item">
-              <span class="stat-num">95+</span>
+              <span class="stat-num">20.035</span>
               <span class="stat-label">Genişletilmiş<br>Test Sorusu</span>
             </div>
             <div class="stat-item">
@@ -1247,15 +1248,15 @@
           <div class="cat-card" onclick="startTest('11-sinif-full')">
             <div class="card-top">
               <div class="card-icon icon-bordo"><i class="fa-solid fa-clipboard-check"></i></div>
-              <span class="card-badge badge-bordo">30 Soru • Soru Bankası</span>
+              <span class="card-badge badge-bordo">10.000 Soru • Soru Bankası</span>
             </div>
             <div class="card-body">
               <h3>11. Sınıf Maarif Kazanım Testi</h3>
-              <p>Yeni maarif müfredatına tam uyumlu 30 adet çoktan seçmeli soru, her soruda ayrıntılı çözüm analizi ve ipuçları.</p>
+              <p>Dört temada 10.000 çoktan seçmeli soru. Konu bilgilerini birleştiren alıştırmalarda her ifadenin açıklamasını gör.</p>
             </div>
             <div class="card-footer">
               <div class="card-tags">
-                <span class="mini-tag">30 Soru</span>
+                <span class="mini-tag">10.000 Soru</span>
                 <span class="mini-tag">Yeni Müfredat</span>
                 <span class="mini-tag">Çözümlü</span>
               </div>
@@ -1399,15 +1400,15 @@
           <div class="cat-card" onclick="startTest('ayt-full-test')">
             <div class="card-top">
               <div class="card-icon icon-gold"><i class="fa-solid fa-trophy"></i></div>
-              <span class="card-badge badge-gold">30 Soru • Branş Deneme</span>
+              <span class="card-badge badge-gold">10.000 Soru • Soru Bankası</span>
             </div>
             <div class="card-body">
-              <h3>AYT Edebiyat Branş Denemesi</h3>
-              <p>30 soruluk tam kapsamlı AYT simülasyonu; beyit şerhleri, edebi sanatlar, roman tahlilleri ve akım soruları.</p>
+              <h3>AYT Edebiyat Soru Bankası</h3>
+              <p>AYT edebiyat dönemleri, yazar ve eserler, edebî sanatlar ve akımlar üzerine 10.000 açıklamalı alıştırma.</p>
             </div>
             <div class="card-footer">
               <div class="card-tags">
-                <span class="mini-tag">30 Soru</span>
+                <span class="mini-tag">10.000 Soru</span>
                 <span class="mini-tag">Şiir Tahlili</span>
                 <span class="mini-tag">Açıklamalı</span>
               </div>
@@ -1930,7 +1931,7 @@
         </div>
 
         <div class="question-header">
-          <span id="questionCounter">Soru 1 / 30</span>
+          <span id="questionCounter"</span>
           <span id="quizScoreDisplay"><i class="fa-solid fa-star" style="color:var(--gold-accent);"></i> Puan: 0</span>
         </div>
 
@@ -1941,7 +1942,7 @@
 
         <div id="explanationBox" class="explanation-box">
           <div style="font-weight:700; margin-bottom:0.4rem; color:var(--gold-light);"><i class="fa-solid fa-circle-info"></i> Çözüm ve Kural Analizi:</div>
-          <div id="explanationText"></div>
+          <div id="explanationText" style="white-space:pre-line;"></div>
         </div>
 
         <div style="display:flex; justify-content:flex-end;">
@@ -2126,7 +2127,7 @@
     /* DATA POOLS */
     const testBank = {
       '11-sinif-full': {
-        title: "11. Sınıf Maarif Modeli Türk Dili ve Edebiyatı Kazanım Testi (30 Soru)",
+        title: "11. Sınıf Türk Dili ve Edebiyatı Kazanım Testi (10.000 Soru)",
         subtitle: "Gölge Oyunu, Mektup, Kültür Mirası ve Metin Analizi",
         questions: [
   {
@@ -2920,7 +2921,7 @@
 ]
       },
       'ayt-full-test': {
-        title: "AYT Edebiyat 24 Soru Branş Denemesi (30 Soru)",
+        title: "AYT Edebiyat Soru Bankası (10.000 Soru)",
         subtitle: "Dönemler, Sanatçılar, Şiir Tahlilleri ve Edebi Akımlar",
         questions: [
   {
@@ -5088,16 +5089,233 @@
       });
     }
 
+    const literatureTopics = {
+      '11-sinif-full': {
+        "Bir Diyeceğim Var!": [
+          ["Karagöz oyununda asıl olay örgüsü fasıl bölümünde gelişir.", "Karagöz oyununda asıl olay örgüsü mukaddime bölümünde gelişir."],
+          ["Karagöz'de Karagöz ile Hacivat'ın karşılıklı konuşması muhavere bölümünde öne çıkar.", "Karagöz'de Karagöz ile Hacivat'ın karşılıklı konuşması bitiş bölümünün temelini oluşturur."],
+          ["Hacivat'ın perde gazeli okuması Karagöz'ün giriş bölümündedir.", "Hacivat'ın perde gazeli okuması Karagöz'ün asıl olaylarının işlendiği fasıl bölümündedir."],
+          ["Karagöz oyununu oynatan kişiye hayalî denir.", "Karagöz oyununu oynatan kişiye meddah denir."],
+          ["Gölge oyununda perdeye yansıtılan figürlere tasvir denir.", "Gölge oyununda perdeye yansıtılan figürlere dekor denir."],
+          ["Karagöz'de Şeyh Küşterî, oyunun geleneğiyle ilişkilendirilen pîrdir.", "Karagöz'de Şeyh Küşterî, Hacivat'ın sahnedeki takma adıdır."],
+          ["Orta oyununun temel kişileri Pişekâr ile Kavuklu'dur.", "Orta oyununun temel kişileri Karagöz ile Hacivat'tır."],
+          ["Orta oyununda oyuncular seyircilerin çevrelediği bir alanda oynar.", "Orta oyununda seyirci, oyuncuların gölgelerini beyaz perdede izler."],
+          ["Meddah, farklı kişilerin konuşmalarını taklit ederek hikâye anlatabilir.", "Meddah gösterisinde hikâyedeki her kişiyi ayrı bir oyuncu canlandırır."],
+          ["Kavuklu, orta oyununda Karagöz'e benzer bir işlev üstlenir.", "Kavuklu, orta oyununda Hacivat'a benzer bir işlev üstlenir."],
+          ["Doğaçlama, söz ve davranışların oyun sırasında geliştirilmesidir.", "Doğaçlama, bütün repliklerin yazılı metinden değiştirilmeden okunmasıdır."],
+          ["Tiyatroda replik, oyuncunun söylediği sözdür.", "Tiyatroda replik, oyuncunun yüz hareketlerinin adıdır."],
+          ["Dilekçede istekte bulunan kişinin adı ve imzası yer alır.", "Resmî dilekçede başvuranın adını ve imzasını yazmasına gerek yoktur."],
+          ["Resmî e-postanın konu alanı iletinin amacını kısaca belirtir.", "Resmî e-postanın konu alanına alıcının posta adresi yazılır."],
+          ["Özel mektupların anlatımı, yazar ile alıcı arasındaki yakınlığa göre değişebilir.", "Özel mektuplarda kişisel duygu ve düşüncelere yer verilmez."],
+          ["Bir kurumdan istekte bulunulan dilekçede açık ve resmî bir dil kullanılır.", "Bir kurumdan istekte bulunulan dilekçede samimi hitaplar ve argo tercih edilir."],
+        ],
+        "Kültür Yolculuğu": [
+          ["Orhun Yazıtları, Göktürk tarihi ve yönetim anlayışı hakkında bilgi verir.", "Orhun Yazıtları, Uygurların yerleşik yaşama geçişini anlatmak için dikilmiştir."],
+          ["Kül Tigin ve Bilge Kağan yazıtlarında Türk halkına seslenilir.", "Kül Tigin ve Bilge Kağan yazıtları, tüccarlar arasındaki satış sözleşmelerinden oluşur."],
+          ["Orhun Yazıtları'nın dilini çözümleyen araştırmacı Vilhelm Thomsen'dir.", "Orhun Yazıtları'nın dilini çözümleyen araştırmacı Kaşgarlı Mahmud'dur."],
+          ["Dîvânu Lugâti't-Türk, Türkçe söz varlığını örnekleriyle tanıtır.", "Dîvânu Lugâti't-Türk, Türkçe sözcük örnekleri içermeyen bir tarih kitabıdır."],
+          ["Dîvânu Lugâti't-Türk'ün yazarı Kaşgarlı Mahmud'dur.", "Dîvânu Lugâti't-Türk'ün yazarı Yusuf Has Hacib'dir."],
+          ["Kutadgu Bilig, devlet yönetimi ve iyi bir yaşam üzerine öğütler içerir.", "Kutadgu Bilig, yalnızca anonim aşk türkülerinin derlemesidir."],
+          ["Atabetü'l-Hakayık, Edip Ahmet Yüknekî'ye aittir.", "Atabetü'l-Hakayık, Ahmet Yesevî'ye aittir."],
+          ["Divan-ı Hikmet, Ahmet Yesevî ile ilişkilendirilen hikmetleri içerir.", "Divan-ı Hikmet, Yusuf Has Hacib'in devlet yönetimi üzerine yazdığı eserdir."],
+          ["Dede Korkut hikâyeleri Oğuzların yaşayışından ve mücadelelerinden izler taşır.", "Dede Korkut hikâyeleri Servetifünun dönemindeki İstanbul yaşamını anlatır."],
+          ["Dede Korkut hikâyelerinde nazım ve nesir bir arada kullanılabilir.", "Dede Korkut hikâyelerinde yalnızca nazım vardır ve düzyazı hiç kullanılmaz."],
+          ["Koşuklar, İslamiyet öncesinde aşk, doğa ve yiğitlik gibi konuları işler.", "Koşuklar, Tanzimat döneminde gazete köşe yazısı olarak ortaya çıkmıştır."],
+          ["Sagu, ölen kişinin ardından söylenen yas şiiridir.", "Sagu, av töreninde söylenen neşe şiirinin adıdır."],
+          ["Sav, eski Türk edebiyatında atasözü karşılığı kullanılan terimdir.", "Sav, eski Türk edebiyatında uzun kahramanlık anlatısı anlamına gelir."],
+          ["Mâni, dörtlük biçiminde söylenen anonim halk şiiri örneklerindendir.", "Mâni, beyitlerle yazılan bir divan şiiri biçimidir."],
+          ["Koşma, âşık tarzı halk şiirinin nazım biçimlerindendir.", "Koşma, yalnızca divan şairlerinin aruzla yazdığı bir nazım biçimidir."],
+          ["Ağıt, ölüm veya başka acı olayların ardından duyulan üzüntüyü dile getirebilir.", "Ağıt, yalnızca düğün sevincini dile getirmek için söylenir."],
+        ],
+        "Yaşamın İzinde": [
+          ["Romanın olay örgüsü, olayların metin içindeki ilişkili düzenidir.", "Romanın olay örgüsü, yalnızca kahramanların fiziksel özelliklerinin listesidir."],
+          ["Romanda mekân, olayların geçtiği yeri ifade eder.", "Romanda mekân, olayların anlatıldığı zamanı ifade eder."],
+          ["Romanda kişi kadrosuna, olaylarla ilişkisi olan kişiler girer.", "Romanda kişi kadrosu, olayların geçtiği yerlerin listesidir."],
+          ["Kahraman anlatıcı kendi yaşadığı veya tanık olduğu olayları aktarabilir.", "Kahraman anlatıcı, olay dünyasının dışında duran bir gözlemcidir."],
+          ["Hâkim anlatıcı birden fazla kişinin iç dünyasını bilebilir.", "Hâkim anlatıcı, kişilerin yalnızca dışarıdan görülebilen davranışlarını aktarabilir."],
+          ["Gözlemci anlatıcı kişileri dışarıdan izleyen bir konumdadır.", "Gözlemci anlatıcı, her kahramanın zihninden geçenleri kesin olarak bilir."],
+          ["Geriye dönüş tekniğiyle anlatının şimdiki zamanından geçmiş bir olaya gidilebilir.", "Geriye dönüş tekniğiyle yalnızca gelecekteki olaylar anlatılır."],
+          ["Diyalog tekniği, kişilerin karşılıklı konuşmalarını aktarır.", "Diyalog tekniği, mekânın ayrıntılarını konuşma olmadan sıralar."],
+          ["İç konuşma, kişinin kendi zihninden geçenleri doğrudan yansıtabilir.", "İç konuşma, iki kişinin birbirine sesli olarak cevap verdiği bir tekniktir."],
+          ["Betimleme, mekânın veya kişilerin ayrıntılarını okurun zihninde canlandırabilir.", "Betimleme, yalnızca olayların tarih sırasını numaralamaya yarar."],
+          ["Tip, belirli bir toplumsal kesimin veya yaygın özelliğin temsilcisi olabilir.", "Tip, romandaki bir mekânın coğrafi konumuna verilen addır."],
+          ["Biyografide bir kişinin yaşamı başkası tarafından anlatılır.", "Biyografide bir kişinin yaşamı yerine yalnızca yaşadığı şehrin coğrafyası anlatılır."],
+          ["Otobiyografide kişi kendi yaşamını anlatır.", "Otobiyografide bir yazar yalnızca başka bir kişinin yaşamını anlatır."],
+          ["Şair tezkiresi, şairlerin yaşamları ve şiirleri hakkında bilgi içerebilir.", "Şair tezkiresi, yalnızca tiyatro oyunlarının sahne talimatlarını derler."],
+          ["Anı yazarı, geçmişte yaşadığı veya tanık olduğu olayları sonradan anlatabilir.", "Anı yazarı, geçmiş olayları ele alamaz ve yalnızca gelecek planlarını anlatır."],
+          ["Günlükte olay ve izlenimler çoğunlukla tarih belirtilerek kaydedilir.", "Günlükte tarih vermek yasaktır ve kayıtlar alfabetik olarak sıralanır."],
+        ],
+        "Hayatın Aynası": [
+          ["Trajedi, klasik örneklerinde ciddi ve acıklı olayları konu edinir.", "Trajedi, klasik örneklerinde yalnızca güldürmek için yazılır."],
+          ["Komedi, insan veya toplumun gülünç yönlerini gösterebilir.", "Komedi, tanımı gereği gülünç durumlara yer vermez."],
+          ["Dramda acıklı ve gülünç durumlar bir arada görülebilir.", "Dramda acıklı ve gülünç durumların aynı oyunda bulunması yasaktır."],
+          ["Klasik trajedide üç birlik kuralı olay, zaman ve yerle ilgilidir.", "Klasik trajedide üç birlik kuralı kostüm, dekor ve müzikle ilgilidir."],
+          ["Tiyatroda perde, oyunun ana bölümlerinden biridir.", "Tiyatroda perde, oyuncunun tek bir cümlesine verilen addır."],
+          ["Sahne yönergeleri, oyuncunun hareketini veya sahne düzenini belirtebilir.", "Sahne yönergeleri, yalnızca seyircilerin yorumlarının kaydedildiği metinlerdir."],
+          ["Dekor, oyunun geçtiği ortamın sahnede kurulmasına yardım eder.", "Dekor, oyuncunun yüz ifadelerinin tümüne verilen addır."],
+          ["Kostüm, oyuncunun canlandırdığı kişi için giydiği giysidir.", "Kostüm, oyuncuları aydınlatmak için kullanılan ışık düzeneğidir."],
+          ["Jest, el ve kol gibi beden hareketleriyle anlatımı destekleyebilir.", "Jest, sadece yüz kaslarının hareketlerine verilen addır."],
+          ["Mimik, yüz hareketleriyle bir duyguyu anlatabilir.", "Mimik, sahnedeki eşyaların yerini değiştirmek anlamına gelir."],
+          ["Tirat, tiyatroda bir kişinin uzunca söylediği sözdür.", "Tirat, bir oyunun yazılı metnindeki dekor listesidir."],
+          ["Monolog, tek kişinin konuşmasına dayanan bir anlatım biçimidir.", "Monolog, birden fazla sahne kişisinin karşılıklı konuşmasıdır."],
+          ["Küçürek hikâyede az sözcükle yoğun bir anlam kurulabilir.", "Küçürek hikâyede konunun ayrıntılı ve uzun biçimde anlatılması zorunludur."],
+          ["Küçürek hikâyede okur, açıkça söylenmeyen ayrıntıları yorumlayabilir.", "Küçürek hikâyede bütün ayrıntılar açıklanmalı ve okura yorum alanı bırakılmamalıdır."],
+          ["Ferit Edgü, Türk edebiyatında küçürek hikâye örnekleri vermiştir.", "Ferit Edgü, İslamiyet öncesi sözlü edebiyatta sagu örnekleri vermiştir."],
+          ["Tiyatro metninin kişileri konuşturma ve sahneleme özellikleri belirgindir.", "Tiyatro metninde olayların sahnede canlandırılması amaçlanmaz."],
+        ],
+      },
+      'ayt-full-test': {
+        "İslamiyet Öncesi, Geçiş Dönemi ve Halk Şiiri": [
+          ["Sagu, ölümün ardından söylenen yas şiiridir.", "Sagu, eski Türk şiirinde sevinçli evlenme türküsünün adıdır."],
+          ["Sav, İslamiyet öncesi Türk edebiyatında atasözü karşılığıdır.", "Sav, İslamiyet öncesi Türk edebiyatında destanın eş anlamlısıdır."],
+          ["Oğuz Kağan Destanı, Türklerin İslamiyet öncesi destan geleneğiyle ilişkilidir.", "Oğuz Kağan Destanı, Millî Edebiyat döneminde yazılan bir romandır."],
+          ["Yusuf Has Hacib, Kutadgu Bilig'in yazarıdır.", "Yusuf Has Hacib, Divan-ı Hikmet'in yazarıdır."],
+          ["Kaşgarlı Mahmud, Dîvânu Lugâti't-Türk'ün yazarıdır.", "Kaşgarlı Mahmud, Atabetü'l-Hakayık'ın yazarıdır."],
+          ["Dede Korkut hikâyelerinde Oğuz boylarının yaşamı ve mücadeleleri anlatılır.", "Dede Korkut hikâyeleri Servetifünun şairlerinin yaşam öykülerini anlatır."],
+          ["Kutadgu Bilig, öğüt verici bir karakter taşır.", "Kutadgu Bilig, gazete etrafında doğan bir mizah derlemesidir."],
+          ["Atabetü'l-Hakayık, ahlak ve erdem üzerine öğütler verir.", "Atabetü'l-Hakayık, bir Batı tiyatrosu uyarlamasıdır."],
+          ["Koşma, âşık tarzı halk şiirinde dörtlüklerle söylenen bir nazım biçimidir.", "Koşma, kasidede şairin kendini övdüğü bölümün adıdır."],
+          ["Güzellemede sevilen kişinin veya doğanın güzelliği anlatılabilir.", "Güzellemede kişinin ya da toplumun aksak yönlerinin yergisi esastır."],
+          ["Koçaklamada yiğitlik ve kahramanlık konuları öne çıkar.", "Koçaklamada bebeği uyutmak için söylenen sözler yer alır."],
+          ["Taşlama, eleştiri ve yergi içeren halk şiiri örneklerine verilen addır.", "Taşlama, halk şiirinde ölüm karşısında duyulan üzüntüyü anlatan türün adıdır."],
+          ["Türküde yinelenen bölüme kavuştak denebilir.", "Türküde yinelenen bölüme gazelin ilk beyti anlamındaki matla denir."],
+          ["Karacaoğlan'ın şiirlerinde aşk ve doğa temaları belirgindir.", "Karacaoğlan, divan edebiyatında kasideleriyle tanınan bir saray şairidir."],
+          ["Dadaloğlu, halk şiirinde koçaklamalarıyla tanınır.", "Dadaloğlu, Servetifünun döneminin psikolojik roman yazarlarındandır."],
+          ["Yunus Emre, dinî-tasavvufî halk şiirinin başlıca temsilcilerindendir.", "Yunus Emre, Garip hareketinin kurucularındandır."],
+        ],
+        "Divan Şiiri ve Edebî Sanatlar": [
+          ["Gazelin ilk beytine matla denir.", "Gazelin ilk beytine fahriye denir."],
+          ["Gazelin son beytine makta denir.", "Gazelin son beytine methiye denir."],
+          ["Mesnevinin her beyti kendi içinde uyaklıdır.", "Mesnevide bütün beyitlerin ikinci dizeleri aynı uyakla bitmek zorundadır."],
+          ["Kasidede övgünün sunulduğu ana bölüme methiye denir.", "Kasidede övgünün sunulduğu ana bölüm dua bölümüdür."],
+          ["Kasidede şairin kendini övdüğü bölüme fahriye denir.", "Kasidede şairin kendini övdüğü bölüme nesib denir."],
+          ["Rubai dört dizeden oluşan bir nazım biçimidir.", "Rubai en az beş beyitten oluşan bir nazım biçimidir."],
+          ["Şarkı, bestelenmeye elverişli bir divan şiiri biçimidir.", "Şarkı, beyit içi uyak düzeniyle uzun olayların anlatıldığı nazım biçimidir."],
+          ["Nedim, Lâle Devri'nin yaşayışını şiirlerine yansıtmıştır.", "Nedim, II. Yeni şiirinin kurucu şairlerindendir."],
+          ["Fuzûlî, Leylâ vü Mecnun adlı mesneviyi yazmıştır.", "Fuzûlî, Hüsn ü Aşk adlı mesnevinin yazarıdır."],
+          ["Şeyh Galip, Hüsn ü Aşk adlı mesnevinin yazarıdır.", "Şeyh Galip, Şikâyetnâme adlı eserin yazarıdır."],
+          ["Nâbî, hikemî şiirle ilişkilendirilir.", "Nâbî, Cumhuriyet dönemindeki Garip şiiriyle ilişkilendirilir."],
+          ["Nef'î, kaside ve hicivleriyle tanınır.", "Nef'î, Tanzimat dönemi romanlarıyla tanınır."],
+          ["Teşhis, insan dışındaki varlıklara insana özgü özellikler yüklemektir.", "Teşhis, insan dışı bir varlığı insan niteliği yüklemeden betimlemektir."],
+          ["İntak, insan dışındaki bir varlığın konuşturulmasıdır.", "İntak, iki karşıt düşünceyi aynı dizede birlikte anmaktır."],
+          ["Tezat, karşıt kavramların birlikte kullanılmasıyla bir anlam etkisi yaratır.", "Tezat, yakın anlamlı sözcüklerin aynı düşünceyi yinelemesidir."],
+          ["Telmih, bilinen bir kişi, olay veya anlatıya dolaylı olarak gönderme yapar.", "Telmih, bir sesin ünlü harfleri uzatarak okunmasıdır."],
+        ],
+        "Tanzimat'tan Millî Edebiyat'a": [
+          ["Şair Evlenmesi'nin yazarı Şinasi'dir.", "Şair Evlenmesi'nin yazarı Ahmet Mithat Efendi'dir."],
+          ["İntibah, Namık Kemal'in romanıdır.", "İntibah, Halit Ziya Uşaklıgil'in romanıdır."],
+          ["Araba Sevdası, Recaizade Mahmut Ekrem'in romanıdır.", "Araba Sevdası, Mehmet Rauf'un romanıdır."],
+          ["Bihruz Bey, Araba Sevdası'nda yanlış Batılılaşmayla ilişkilendirilen bir kişidir.", "Bihruz Bey, Yaban'da köylülerle ilişkisi anlatılan başkişidir."],
+          ["Felâtun Bey ile Râkım Efendi'nin yazarı Ahmet Mithat Efendi'dir.", "Felâtun Bey ile Râkım Efendi'nin yazarı Yakup Kadri Karaosmanoğlu'dur."],
+          ["Sergüzeşt'i Samipaşazade Sezai yazmıştır.", "Sergüzeşt'i Halide Edip Adıvar yazmıştır."],
+          ["Küçük Şeyler, Samipaşazade Sezai'nin hikâye kitabıdır.", "Küçük Şeyler, Cenap Şahabettin'in şiir kitabıdır."],
+          ["Mai ve Siyah, Halit Ziya Uşaklıgil'in romanıdır.", "Mai ve Siyah, Ömer Seyfettin'in romanıdır."],
+          ["Eylül, Mehmet Rauf'un psikolojik yönüyle tanınan romanıdır.", "Eylül, Tevfik Fikret'in çocuklar için yazdığı şiir kitabıdır."],
+          ["Rübab-ı Şikeste, Tevfik Fikret'in şiir kitabıdır.", "Rübab-ı Şikeste, Mehmet Rauf'un romanıdır."],
+          ["Elhân-ı Şitâ, Cenap Şahabettin'in bir şiiridir.", "Elhân-ı Şitâ, Nabizade Nâzım'ın bir romanıdır."],
+          ["Ahmet Haşim, Fecriati topluluğuyla ilişkilidir.", "Ahmet Haşim, Garip topluluğunun kurucusudur."],
+          ["Yeni Lisan yazısı, Genç Kalemler dergisinde yayımlanmıştır.", "Yeni Lisan yazısı, Servetifünun dergisinde Servetifünun hareketini başlatmıştır."],
+          ["Kaşağı, Ömer Seyfettin'in bir hikâyesidir.", "Kaşağı, Namık Kemal'in bir tiyatro eseridir."],
+          ["Memleket Hikâyeleri'ni Refik Halit Karay yazmıştır.", "Memleket Hikâyeleri'ni Halit Ziya Uşaklıgil yazmıştır."],
+          ["Ateşten Gömlek, Halide Edip Adıvar'ın Millî Mücadele'yi konu alan romanıdır.", "Ateşten Gömlek, Yakup Kadri Karaosmanoğlu'nun Tanzimat dönemi tiyatrosudur."],
+        ],
+        "Cumhuriyet Edebiyatı ve Edebî Akımlar": [
+          ["Garip hareketinin öncüleri arasında Orhan Veli, Melih Cevdet ve Oktay Rifat vardır.", "Garip hareketinin öncüleri arasında Şinasi, Ziya Paşa ve Namık Kemal vardır."],
+          ["Garip şiirinde gündelik yaşam ve konuşma dili şiire taşınabilir.", "Garip şiirinde yalnızca ağır divan şiiri dili kullanılır."],
+          ["İkinci Yeni şiirinde alışılmadık imgeler ve çağrışımlar görülebilir.", "İkinci Yeni şiirinde her dizenin tek, doğrudan ve açık bir anlamı olması esastır."],
+          ["Cemal Süreya, İkinci Yeni ile ilişkilendirilen şairlerdendir.", "Cemal Süreya, Tanzimat şiirinin öncülerindendir."],
+          ["Çalıkuşu'nun yazarı Reşat Nuri Güntekin'dir.", "Çalıkuşu'nun yazarı Ahmet Hamdi Tanpınar'dır."],
+          ["Huzur, Ahmet Hamdi Tanpınar'ın romanıdır.", "Huzur, Orhan Kemal'in romanıdır."],
+          ["Kürk Mantolu Madonna, Sabahattin Ali'nin romanıdır.", "Kürk Mantolu Madonna, Yaşar Kemal'in romanıdır."],
+          ["İnce Memed, Yaşar Kemal'in romanıdır.", "İnce Memed, Oğuz Atay'ın romanıdır."],
+          ["Tutunamayanlar, Oğuz Atay'ın romanıdır.", "Tutunamayanlar, Reşat Nuri Güntekin'in romanıdır."],
+          ["Memleketimden İnsan Manzaraları, Nâzım Hikmet'e aittir.", "Memleketimden İnsan Manzaraları, Necip Fazıl Kısakürek'e aittir."],
+          ["Realizm, yaşamı ve toplumsal çevreyi gözleme dayalı biçimde yansıtmayı önemser.", "Realizm, gözlem yerine yalnızca olağanüstü kahramanları anlatmayı amaçlar."],
+          ["Romantizm, duygu ve hayal gücüne önem verir.", "Romantizm, duygu ve hayal gücünü edebiyattan tümüyle çıkarır."],
+          ["Natüralizmde çevre ve kalıtımın insan üzerindeki etkisi önemlidir.", "Natüralizmde çevre ve kalıtımın insanı etkileyebileceği reddedilir."],
+          ["Parnasizm, şiirde biçim işçiliğine ve nesnel betimlemeye önem verir.", "Parnasizm, şiirde biçim işçiliğini bırakıp bilinçaltının otomatik yazımına yönelir."],
+          ["Sembolizm, şiirde müziğe ve çağrışıma önem verir.", "Sembolizm, şiirde çağrışımı reddederek her sözcüğü yalnızca düz anlamıyla kullanır."],
+          ["Sürrealizm, düş ve bilinçaltından yararlanır.", "Sürrealizm, düşleri dışlayıp yalnızca gözlem ve deneyden yararlanır."],
+        ],
+      },
+    };
+
+    const literatureQuestionCount = 10000;
+    const numberFormat = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 2 });
+
+    function completeLiteratureBank(key, questions) {
+      let seed = key === '11-sinif-full' ? 11347 : 27109;
+      function shuffle(items) {
+        for (let index = items.length - 1; index > 0; index--) {
+          seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+          const other = Math.floor(seed / 4294967296 * (index + 1));
+          [items[index], items[other]] = [items[other], items[index]];
+        }
+        return items;
+      }
+
+      const labels = ['I', 'II', 'III', 'IV', 'V'];
+      const selections = [];
+      for (let first = 0; first < labels.length - 1; first++) {
+        for (let second = first + 1; second < labels.length; second++) {
+          selections.push([first, second]);
+        }
+      }
+
+      const groups = Object.entries(literatureTopics[key]).map(([topic, facts]) => {
+        const combinations = [];
+        function chooseFacts(start, chosen) {
+          const remaining = labels.length - chosen.length;
+          if (remaining === 0) {
+            combinations.push(chosen);
+            return;
+          }
+          for (let index = start; index <= facts.length - remaining; index++) {
+            chooseFacts(index + 1, [...chosen, facts[index]]);
+          }
+        }
+        chooseFacts(0, []);
+        return { topic, combinations: shuffle(combinations) };
+      });
+
+      const initialCount = questions.length;
+      for (let index = 0; questions.length < literatureQuestionCount; index++) {
+        const number = initialCount + index;
+        const group = groups[index % groups.length];
+        const facts = shuffle(group.combinations[Math.floor(index / groups.length)]);
+        const askForCorrect = Math.floor(number / groups.length) % 2 === 0;
+        const [target, ...otherSelections] = shuffle(selections.slice());
+        const options = shuffle([target, ...otherSelections.slice(0, 4)]);
+        const isCorrect = labels.map((_, position) => target.includes(position) === askForCorrect);
+        questions.push({
+          passage: group.topic + '\n\n' + facts.map((pair, position) =>
+            labels[position] + '. ' + pair[isCorrect[position] ? 0 : 1]
+          ).join('\n'),
+          q: askForCorrect
+            ? 'Yukarıdaki ifadelerden hangileri doğrudur?'
+            : 'Yukarıdaki ifadelerden hangileri yanlıştır?',
+          opts: options.map(pair => pair.map(position => labels[position]).join(' ve ')),
+          answer: options.indexOf(target),
+          explain: facts.map(([correct], position) =>
+            labels[position] + '. ' + (isCorrect[position] ? 'Doğru. ' : 'Yanlış. Doğrusu: ') + correct
+          ).join('\n'),
+        });
+      }
+    }
+
     /* TEST ENGINE */
-    let activeTestKey = null, currentQIdx = 0, testScore = 0, answeredQuestions = {};
+    let activeTestKey = null, currentQIdx = 0, correctCount = 0, answeredQuestions = {};
     function startTest(key) {
       soundManager.click();
       activeTestKey = key;
       currentQIdx = 0;
-      testScore = 0;
+      correctCount = 0;
       answeredQuestions = {};
 
       const data = testBank[key];
+      if (literatureTopics[key] && data.questions.length < literatureQuestionCount) {
+        completeLiteratureBank(key, data.questions);
+      }
       document.getElementById('currentTestTitle').innerText = data.title;
       document.getElementById('currentTestSub').innerText = data.subtitle;
 
@@ -5108,14 +5326,19 @@
       renderQuestion();
     }
 
+    function getTestScore() {
+      return correctCount * 100 / testBank[activeTestKey].questions.length;
+    }
+
     function renderQuestion() {
       const data = testBank[activeTestKey];
       const q = data.questions[currentQIdx];
 
       const pct = (currentQIdx / data.questions.length) * 100;
       document.getElementById('quizProgressFill').style.width = pct + '%';
-      document.getElementById('questionCounter').innerText = 'Soru ' + (currentQIdx + 1) + ' / ' + data.questions.length;
-      document.getElementById('quizScoreDisplay').innerHTML = '<i class="fa-solid fa-star" style="color:var(--gold-accent);"></i> Puan: ' + testScore;
+      document.getElementById('questionCounter').innerText =
+        'Soru ' + numberFormat.format(currentQIdx + 1) + ' / ' + numberFormat.format(data.questions.length);
+      document.getElementById('quizScoreDisplay').innerHTML = '<i class="fa-solid fa-star" style="color:var(--gold-accent);"></i> Puan: ' + numberFormat.format(getTestScore());
 
       const passageEl = document.getElementById('questionPassage');
       if (q.passage) {
@@ -5162,11 +5385,10 @@
       answeredQuestions[currentQIdx] = idx;
       const data = testBank[activeTestKey];
       const q = data.questions[currentQIdx];
-      const pt = Math.round(100 / data.questions.length);
 
       if (idx === q.answer) {
         soundManager.correct();
-        testScore += pt;
+        correctCount++;
       } else {
         soundManager.wrong();
       }
@@ -5188,7 +5410,8 @@
       document.getElementById('quizContainer').style.display = 'none';
       const res = document.getElementById('quizResultScreen');
       res.style.display = 'block';
-      document.getElementById('finalScoreVal').innerText = testScore + ' / 100';
+      const testScore = getTestScore();
+      document.getElementById('finalScoreVal').innerText = numberFormat.format(testScore) + ' / 100';
       const comm = document.getElementById('resultComment');
       if (testScore >= 80) {
         comm.innerText = "Mükemmel sonuç! Konulara ve kurallara bütünüyle hâkimsin.";
