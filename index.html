@@ -1064,6 +1064,16 @@
       transform: translateY(-2px);
     }
 
+    .test-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .test-list .btn-quiz-action {
+      justify-content: center;
+    }
+
     .result-screen { text-align: center; padding: 2.5rem 1.5rem; }
     .result-icon { font-size: 4rem; color: var(--gold-light); margin-bottom: 1rem; }
 
@@ -1175,7 +1185,7 @@
           </p>
           <div class="hero-stats">
             <div class="stat-item">
-              <span class="stat-num">20.035</span>
+              <span class="stat-num">750</span>
               <span class="stat-label">Genişletilmiş<br>Test Sorusu</span>
             </div>
             <div class="stat-item">
@@ -1245,18 +1255,18 @@
           </div>
 
           <!-- 11. Sınıf Maarif Testleri -->
-          <div class="cat-card" onclick="startTest('11-sinif-full')">
+          <div class="cat-card" onclick="showTestList('11-sinif-full')">
             <div class="card-top">
               <div class="card-icon icon-bordo"><i class="fa-solid fa-clipboard-check"></i></div>
-              <span class="card-badge badge-bordo">10.000 Soru • Soru Bankası</span>
+              <span class="card-badge badge-bordo">250 Soru • 5 Test</span>
             </div>
             <div class="card-body">
               <h3>11. Sınıf Maarif Kazanım Testi</h3>
-              <p>Dört temada 10.000 çoktan seçmeli soru. Konu bilgilerini birleştiren alıştırmalarda her ifadenin açıklamasını gör.</p>
+              <p>Dört temadan açıklamalı sorular içeren, 50’şer soruluk beş kazanım testi.</p>
             </div>
             <div class="card-footer">
               <div class="card-tags">
-                <span class="mini-tag">10.000 Soru</span>
+                <span class="mini-tag">Test başına 50 soru</span>
                 <span class="mini-tag">Yeni Müfredat</span>
                 <span class="mini-tag">Çözümlü</span>
               </div>
@@ -1321,18 +1331,18 @@
           </div>
 
           <!-- TYT Test & Soru Bankası -->
-          <div class="cat-card" onclick="startTest('tyt-full-test')">
+          <div class="cat-card" onclick="showTestList('tyt-full-test')">
             <div class="card-top">
               <div class="card-icon icon-navy"><i class="fa-solid fa-pen-nib"></i></div>
-              <span class="card-badge badge-navy">35 Soru • ÖSYM Deneme</span>
+              <span class="card-badge badge-navy">250 Soru • 5 Test</span>
             </div>
             <div class="card-body">
               <h3>TYT Dil Bilgisi & Paragraf Soru Bankası</h3>
-              <p>ÖSYM soru kalıplarıyla hazırlanmış 35 soruluk genişletilmiş karma deneme; net hesaplama, çözüm analizi ve kural açıklamaları.</p>
+              <p>Dil bilgisi, yazım, noktalama ve anlam konularında 50’şer soruluk beş açıklamalı test.</p>
             </div>
             <div class="card-footer">
               <div class="card-tags">
-                <span class="mini-tag">35 Soru</span>
+                <span class="mini-tag">Test başına 50 soru</span>
                 <span class="mini-tag">ÖSYM Tipi</span>
                 <span class="mini-tag">Açıklamalı</span>
               </div>
@@ -1397,18 +1407,18 @@
           </div>
 
           <!-- AYT Test & Deneme -->
-          <div class="cat-card" onclick="startTest('ayt-full-test')">
+          <div class="cat-card" onclick="showTestList('ayt-full-test')">
             <div class="card-top">
               <div class="card-icon icon-gold"><i class="fa-solid fa-trophy"></i></div>
-              <span class="card-badge badge-gold">10.000 Soru • Soru Bankası</span>
+              <span class="card-badge badge-gold">250 Soru • 5 Test</span>
             </div>
             <div class="card-body">
               <h3>AYT Edebiyat Soru Bankası</h3>
-              <p>AYT edebiyat dönemleri, yazar ve eserler, edebî sanatlar ve akımlar üzerine 10.000 açıklamalı alıştırma.</p>
+              <p>Edebiyat dönemleri, yazarlar, eserler ve edebî sanatlar üzerine 50’şer soruluk beş açıklamalı test.</p>
             </div>
             <div class="card-footer">
               <div class="card-tags">
-                <span class="mini-tag">10.000 Soru</span>
+                <span class="mini-tag">Test başına 50 soru</span>
                 <span class="mini-tag">Şiir Tahlili</span>
                 <span class="mini-tag">Açıklamalı</span>
               </div>
@@ -1915,10 +1925,21 @@
       </div>
     </section>
 
+    <section id="test-list-view" class="view-section" aria-labelledby="testListTitle">
+      <div class="view-top-bar">
+        <button class="btn-back" type="button" onclick="showView('home-view')"><i class="fa-solid fa-arrow-left"></i> Ana Sayfa</button>
+        <div class="view-title-wrap">
+          <h2 id="testListTitle"></h2>
+          <p id="testListSummary"></p>
+        </div>
+      </div>
+      <div class="quiz-container test-list" id="testList"></div>
+    </section>
+
     <!-- ==================== VIEW: TEST ENGINE ==================== -->
     <section id="test-view" class="view-section">
       <div class="view-top-bar">
-        <button class="btn-back" onclick="showView('home-view')"><i class="fa-solid fa-arrow-left"></i> Testten Çık</button>
+        <button class="btn-back" onclick="showTestList(activeTestKey)"><i class="fa-solid fa-arrow-left"></i> Testlere Dön</button>
         <div class="view-title-wrap">
           <h2 id="currentTestTitle">Test Başlığı</h2>
           <p id="currentTestSub">Açıklamalı Çözümler ve Anlık Puan</p>
@@ -1931,7 +1952,7 @@
         </div>
 
         <div class="question-header">
-          <span id="questionCounter"</span>
+          <span id="questionCounter"></span>
           <span id="quizScoreDisplay"><i class="fa-solid fa-star" style="color:var(--gold-accent);"></i> Puan: 0</span>
         </div>
 
@@ -1965,8 +1986,8 @@
           <button class="btn-quiz-action" onclick="restartCurrentTest()">
             <i class="fa-solid fa-rotate-right"></i> Yeniden Çöz
           </button>
-          <button class="btn-back" onclick="showView('home-view')">
-            <i class="fa-solid fa-house"></i> Ana Sayfaya Dön
+          <button class="btn-back" onclick="showTestList(activeTestKey)">
+            <i class="fa-solid fa-list"></i> Testlere Dön
           </button>
         </div>
       </div>
@@ -2127,8 +2148,8 @@
     /* DATA POOLS */
     const testBank = {
       '11-sinif-full': {
-        title: "11. Sınıf Türk Dili ve Edebiyatı Kazanım Testi (10.000 Soru)",
-        subtitle: "Gölge Oyunu, Mektup, Kültür Mirası ve Metin Analizi",
+        title: "11. Sınıf Türk Dili ve Edebiyatı Kazanım Testi",
+        subtitle: "Geleneksel Tiyatro, Kültürel Miras, Roman ve Modern Tiyatro",
         questions: [
   {
     "q": "Karagöz oyununun asıl olay örgüsünün sergilendiği, yan tiplerin (Çelebi, Zenne, Tuzsuz vb.) perdeye geldiği bölüm hangisidir?",
@@ -2493,8 +2514,8 @@
 ]
       },
       'tyt-full-test': {
-        title: "TYT Türkçe Dil Bilgisi & Anlam Branş Soru Bankası (35 Soru)",
-        subtitle: "ÖSYM Formatında Yeni Nesil Çözümlü Karma Test",
+        title: "TYT Türkçe Dil Bilgisi ve Anlam Soru Bankası",
+        subtitle: "Yazım, Noktalama, Dil Bilgisi ve Anlam",
         questions: [
   {
     "passage": "Gittikçe yalnızlaşan şehir insanı, geçmişin o samimi komşuluk bağlarını derin bir özlemle arıyor.",
@@ -2921,7 +2942,7 @@
 ]
       },
       'ayt-full-test': {
-        title: "AYT Edebiyat Soru Bankası (10.000 Soru)",
+        title: "AYT Edebiyat Soru Bankası",
         subtitle: "Dönemler, Sanatçılar, Şiir Tahlilleri ve Edebi Akımlar",
         questions: [
   {
@@ -5089,7 +5110,49 @@
       });
     }
 
-    const literatureTopics = {
+    const testTopics = {
+      'tyt-full-test': {
+        "Yazım Kuralları": [
+          ["“Sen de bizimle gel.” cümlesinde bağlaç olan “de” ayrı yazılır.", "“Sende bizimle gel.” cümlesindeki “de” bağlaçtır ve bitişik yazımı doğrudur."],
+          ["“Defter çantada kaldı.” cümlesinde bulunma eki bitişik yazılır.", "“Defter çanta da kaldı.” cümlesinde bulunma eki ayrı yazıldığı için yazım doğrudur."],
+          ["“Biliyorum ki başaracaksın.” cümlesinde “ki” bağlacı ayrı yazılır.", "“Biliyorumki başaracaksın.” cümlesindeki “ki” bağlacının bitişik yazılması doğrudur."],
+          ["“Dünkü maç” sözünde “-kü” kendinden önceki sözcüğe bitişik yazılır.", "“Dün kü maç” sözünde “-kü” ayrı yazılır."],
+          ["“Hazır mısın?” cümlesinde soru eki bir önceki sözcükten ayrı yazılır.", "“Hazırmısın?” cümlesinde soru ekinin bir önceki sözcüğe bitişik yazılması doğrudur."],
+          ["“Bugün birçok kişi geldi.” cümlesinde “birçok” doğru yazılmıştır.", "“Bugün bir çok kişi geldi.” cümlesinde “bir çok” doğru yazılmıştır."],
+          ["“Her şey hazır.” cümlesinde “her şey” doğru yazılmıştır.", "“Herşey hazır.” cümlesinde “herşey” doğru yazılmıştır."],
+          ["“Bir gün yine görüşürüz.” cümlesinde “bir gün” ayrı yazılır.", "“Birgün yine görüşürüz.” cümlesinde “birgün” bitişik yazılır."],
+        ],
+        "Noktalama ve Ses Bilgisi": [
+          ["“Ankara’ya vardık.” cümlesinde özel ada gelen yönelme eki kesmeyle doğru ayrılmıştır.", "“Ankaraya vardık.” cümlesinde özel ada gelen yönelme ekinin kesmesiz yazılması doğrudur."],
+          ["“Geliyor musun?” cümlesinin sonuna soru işareti konur.", "“Geliyor musun” cümlesi bir soru bildirdiği hâlde sonuna noktalı virgül konur."],
+          ["“Pazardan elma, armut ve erik aldım.” cümlesinde virgül, sıralanan sözcükleri ayırır.", "“Pazardan elma. armut ve erik aldım.” örneğinde nokta, aynı görevdeki sözcükleri doğru biçimde ayırmıştır."],
+          ["“Çantamda üç şey var: kalem, defter ve silgi.” cümlesinde iki nokta, sıralanacak örneklerden önce kullanılmıştır.", "“Çantamda üç şey var: kalem, defter ve silgi.” cümlesinde iki nokta, alıntı bir cümleyi başlatmak için kullanılmıştır."],
+          ["“Kitap” sözcüğüne “-ı” eki geldiğinde “kitabı” olur; ünsüz yumuşaması vardır.", "“Kitap” sözcüğünden “kitabı” oluşurken “a” ünlüsü düşer."],
+          ["“Ağız” sözcüğü “ağzı” biçimini aldığında ünlü düşmesi görülür.", "“Ağız” sözcüğü “ağzı” biçimini aldığında ünsüz türemesi görülür."],
+          ["“Ağaçta” sözcüğünde ekin başındaki ünsüz, kökün sonundaki sert ünsüze uyar.", "“Ağaçta” sözcüğünde kökün sonundaki “ç”, “c”ye dönüşmüştür."],
+          ["“Hissetmek” sözcüğünde ünsüz türemesi görülür.", "“Hissetmek” sözcüğünde “s” ünsüzü düşmüştür."],
+        ],
+        "Sözcük Türleri ve Fiilimsiler": [
+          ["“Kırmızı çantayı aldım.” cümlesinde “kırmızı”, çantanın niteliğini bildiren bir sıfattır.", "“Kırmızı çantayı aldım.” cümlesinde “kırmızı”, eylemin zamanını bildiren bir zarftır."],
+          ["“Çocuk hızla koştu.” cümlesinde “hızla”, koşma eyleminin nasıl yapıldığını belirtir.", "“Çocuk hızla koştu.” cümlesinde “hızla”, çocuğun adının yerini tutan bir zamirdir."],
+          ["“Bunu ben yaptım.” cümlesinde “ben” kişi zamiridir.", "“Bunu ben yaptım.” cümlesinde “ben” bir bağlaçtır."],
+          ["“Ali ve Ayşe geldi.” cümlesinde “ve” bağlaçtır.", "“Ali ve Ayşe geldi.” cümlesinde “ve”, çoğul eki almış bir isimdir."],
+          ["“Yüzmek beni dinlendiriyor.” cümlesinde “yüzmek” isim-fiildir.", "“Yüzmek beni dinlendiriyor.” cümlesinde “yüzmek”, geçmiş zamanla çekimlenmiş bir fiildir."],
+          ["“Gelen yolcular bekledi.” cümlesinde “gelen” sıfat-fiildir.", "“Gelen yolcular bekledi.” cümlesinde “gelen” çekimli fiildir ve cümlenin yüklemidir."],
+          ["“Koşarak yanımıza geldi.” cümlesinde “koşarak” zarf-fiildir.", "“Koşarak yanımıza geldi.” cümlesinde “koşarak”, kişi zamiridir."],
+          ["“Üç kitap aldım.” cümlesinde “üç”, sayı sıfatı olarak kullanılmıştır.", "“Üç kitap aldım.” cümlesinde “üç”, eylemin nasıl yapıldığını anlatan durum zarfıdır."],
+        ],
+        "Cümlede ve Paragrafta Anlam": [
+          ["“Otobüsü kaçırdığı için geç kaldı.” cümlesinde geç kalmanın nedeni söylenmiştir.", "“Otobüsü kaçırdığı için geç kaldı.” cümlesinde geç kalmanın amacı söylenmiştir."],
+          ["“Kitabı almak için kütüphaneye gitti.” cümlesinde kütüphaneye gitmenin amacı belirtilmiştir.", "“Kitabı almak için kütüphaneye gitti.” cümlesinde kütüphaneye gitmek için gerçekleşmesi gereken bir koşul belirtilmiştir."],
+          ["“Çalışırsan konuyu öğrenirsin.” cümlesinde öğrenme bir koşula bağlanmıştır.", "“Çalışırsan konuyu öğrenirsin.” cümlesinde öğrenmenin zaten gerçekleştiği belirtilmiştir."],
+          ["“Bu yol ötekinden daha kısa.” cümlesinde karşılaştırma yapılmıştır.", "“Bu yol ötekinden daha kısa.” cümlesinde bir kavramın tanımı yapılmıştır."],
+          ["“Film geçen cuma gösterime girdi.” cümlesi doğrulanabilir bir bilgi içerir.", "“Film geçen cuma gösterime girdi.” cümlesinde filmin ne kadar etkileyici olduğuna dair kişisel görüş vardır."],
+          ["“Bence romanın en güzel bölümü sonuydu.” cümlesinde kişisel değerlendirme yapılmıştır.", "“Bence romanın en güzel bölümü sonuydu.” cümlesinde ölçülebilir ve nesnel bir bilgi verilmiştir."],
+          ["Bir paragrafın ana düşüncesi, yazarın okura iletmek istediği temel yargıdır.", "Bir paragrafın ana düşüncesi her zaman paragrafın ilk sözcüğüdür."],
+          ["Bir paragrafta örnekleme, soyut bir düşünceyi somut bir örnekle anlaşılır kılabilir.", "Bir paragrafta örnekleme, verilen düşünceyi her zaman sayısal verilerle ispatlamak zorundadır."],
+        ],
+      },
       '11-sinif-full': {
         "Bir Diyeceğim Var!": [
           ["Karagöz oyununda asıl olay örgüsü fasıl bölümünde gelişir.", "Karagöz oyununda asıl olay örgüsü mukaddime bölümünde gelişir."],
@@ -5240,11 +5303,13 @@
       },
     };
 
-    const literatureQuestionCount = 10000;
+    const testsPerBank = 5;
+    const questionsPerTest = 50;
+    const questionsPerBank = testsPerBank * questionsPerTest;
     const numberFormat = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 2 });
 
-    function completeLiteratureBank(key, questions) {
-      let seed = key === '11-sinif-full' ? 11347 : 27109;
+    function completeTestBank(key, questions) {
+      let seed = { '11-sinif-full': 11347, 'tyt-full-test': 15731, 'ayt-full-test': 27109 }[key];
       function shuffle(items) {
         for (let index = items.length - 1; index > 0; index--) {
           seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -5262,7 +5327,7 @@
         }
       }
 
-      const groups = Object.entries(literatureTopics[key]).map(([topic, facts]) => {
+      const groups = Object.entries(testTopics[key]).map(([topic, facts]) => {
         const combinations = [];
         function chooseFacts(start, chosen) {
           const remaining = labels.length - chosen.length;
@@ -5279,7 +5344,7 @@
       });
 
       const initialCount = questions.length;
-      for (let index = 0; questions.length < literatureQuestionCount; index++) {
+      for (let index = 0; questions.length < questionsPerBank; index++) {
         const number = initialCount + index;
         const group = groups[index % groups.length];
         const facts = shuffle(group.combinations[Math.floor(index / groups.length)]);
@@ -5304,19 +5369,44 @@
     }
 
     /* TEST ENGINE */
-    let activeTestKey = null, currentQIdx = 0, correctCount = 0, answeredQuestions = {};
-    function startTest(key) {
-      soundManager.click();
+    let activeTestKey = null;
+    let activeTestIndex = 0;
+    let activeQuestions = [];
+    let currentQIdx = 0, correctCount = 0, answeredQuestions = {};
+
+    function showTestList(key) {
+      const list = document.getElementById('testList');
+      document.getElementById('testListTitle').innerText = testBank[key].title;
+      document.getElementById('testListSummary').innerText =
+        testsPerBank + ' test • Test başına ' + questionsPerTest + ' soru • Toplam ' + questionsPerBank + ' soru';
+      list.replaceChildren();
+
+      for (let index = 0; index < testsPerBank; index++) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'btn-quiz-action';
+        button.innerText = 'Test ' + (index + 1);
+        button.onclick = () => startTest(key, index);
+        list.appendChild(button);
+      }
+
+      showView('test-list-view');
+    }
+
+    function startTest(key, testIndex) {
       activeTestKey = key;
+      activeTestIndex = testIndex;
       currentQIdx = 0;
       correctCount = 0;
       answeredQuestions = {};
 
       const data = testBank[key];
-      if (literatureTopics[key] && data.questions.length < literatureQuestionCount) {
-        completeLiteratureBank(key, data.questions);
+      if (data.questions.length < questionsPerBank) {
+        completeTestBank(key, data.questions);
       }
-      document.getElementById('currentTestTitle').innerText = data.title;
+      // Distribute original and generated questions across all five tests.
+      activeQuestions = data.questions.filter((_, index) => index % testsPerBank === testIndex);
+      document.getElementById('currentTestTitle').innerText = data.title + ' · Test ' + (testIndex + 1);
       document.getElementById('currentTestSub').innerText = data.subtitle;
 
       document.getElementById('quizContainer').style.display = 'block';
@@ -5327,17 +5417,16 @@
     }
 
     function getTestScore() {
-      return correctCount * 100 / testBank[activeTestKey].questions.length;
+      return correctCount * 100 / activeQuestions.length;
     }
 
     function renderQuestion() {
-      const data = testBank[activeTestKey];
-      const q = data.questions[currentQIdx];
+      const q = activeQuestions[currentQIdx];
 
-      const pct = (currentQIdx / data.questions.length) * 100;
+      const pct = (currentQIdx / activeQuestions.length) * 100;
       document.getElementById('quizProgressFill').style.width = pct + '%';
       document.getElementById('questionCounter').innerText =
-        'Soru ' + numberFormat.format(currentQIdx + 1) + ' / ' + numberFormat.format(data.questions.length);
+        'Soru ' + numberFormat.format(currentQIdx + 1) + ' / ' + numberFormat.format(activeQuestions.length);
       document.getElementById('quizScoreDisplay').innerHTML = '<i class="fa-solid fa-star" style="color:var(--gold-accent);"></i> Puan: ' + numberFormat.format(getTestScore());
 
       const passageEl = document.getElementById('questionPassage');
@@ -5383,8 +5472,7 @@
     function selectOption(idx) {
       if (answeredQuestions[currentQIdx] !== undefined) return;
       answeredQuestions[currentQIdx] = idx;
-      const data = testBank[activeTestKey];
-      const q = data.questions[currentQIdx];
+      const q = activeQuestions[currentQIdx];
 
       if (idx === q.answer) {
         soundManager.correct();
@@ -5397,8 +5485,7 @@
 
     function nextQuestion() {
       soundManager.click();
-      const data = testBank[activeTestKey];
-      if (currentQIdx < data.questions.length - 1) {
+      if (currentQIdx < activeQuestions.length - 1) {
         currentQIdx++;
         renderQuestion();
       } else {
@@ -5423,7 +5510,7 @@
       }
     }
 
-    function restartCurrentTest() { startTest(activeTestKey); }
+    function restartCurrentTest() { startTest(activeTestKey, activeTestIndex); }
 
     /* YAZILI MODAL */
     function openYaziliModal(key) {
