@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-page="home-view">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,6 +9,34 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+  <script>
+    const layoutMedia = window.matchMedia('(max-width: 768px)');
+    let manualLayout;
+    try {
+      manualLayout = localStorage.getItem('heskal-layout');
+    } catch {}
+
+    function applyLayout() {
+      const layout = manualLayout || (layoutMedia.matches ? 'phone' : 'desktop');
+      document.documentElement.dataset.layout = layout;
+      document.querySelectorAll('[data-layout-choice]').forEach(button => {
+        button.setAttribute('aria-pressed', String(button.dataset.layoutChoice === layout));
+      });
+    }
+
+    function chooseLayout(layout) {
+      manualLayout = layout;
+      try {
+        localStorage.setItem('heskal-layout', layout);
+      } catch {}
+      applyLayout();
+    }
+
+    if (manualLayout !== 'phone' && manualLayout !== 'desktop') manualLayout = null;
+    applyLayout();
+    layoutMedia.addEventListener('change', applyLayout);
+    document.addEventListener('DOMContentLoaded', applyLayout);
+  </script>
   <style>
     :root {
       --bg-dark: #070b14;
@@ -1123,6 +1151,234 @@
       .view-top-bar { flex-direction: column; gap: 1rem; align-items: flex-start; }
       .view-title-wrap { text-align: left; }
     }
+    .layout-switch {
+      margin-inline-start: auto;
+      display: inline-flex;
+      flex: 0 0 auto;
+      gap: 0.25rem;
+      padding: 0.25rem;
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      border-radius: 14px;
+      background: var(--bg-navy-deep);
+    }
+
+    .layout-button {
+      display: grid;
+      place-items: center;
+      inline-size: 44px;
+      block-size: 44px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text-sub);
+      cursor: pointer;
+    }
+
+    .layout-button:hover { color: #fff; background: var(--bg-navy-light); }
+    .layout-button[aria-pressed="true"] {
+      background: var(--bordo-dark);
+      border-color: var(--gold-accent);
+      color: var(--gold-light);
+    }
+
+    .layout-button:focus-visible,
+    .phone-shortcuts a:focus-visible,
+    .cat-card:focus-visible {
+      outline: 2px solid var(--gold-light);
+      outline-offset: 2px;
+    }
+
+    .layout-button svg {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .phone-shortcuts, .phone-test-count, .cat-card[hidden] { display: none; }
+
+    @media (max-width: 1150px) {
+      .nav-container { flex-wrap: wrap; }
+      .nav-actions { flex-wrap: wrap; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-container { flex-direction: row; gap: 0.65rem; padding: 0.65rem 1rem; }
+      .quick-search { order: 2; flex-basis: 100%; }
+      .quick-search input, .quick-search input:focus { width: 100%; }
+      .nav-actions { order: 3; }
+      .brand-text h1 { font-size: 1rem; }
+      .brand-text p { display: none; }
+      header .brand-logo-area { flex: 1; min-width: 0; gap: 0.55rem; }
+      header .school-logo-wrap { width: 34px; height: 34px; flex: 0 0 34px; }
+      header .school-logo-fallback { width: 34px; height: 34px; font-size: 1.1rem; border-radius: 9px; }
+    }
+
+    [data-layout="phone"] body {
+      background-attachment: scroll;
+      overflow-wrap: anywhere;
+    }
+
+    [data-layout="phone"] .glow-orb { display: none; }
+
+    [data-layout="phone"] .nav-container {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      max-width: 32rem;
+      padding: 0.45rem 1rem;
+      gap: 0.45rem 0.65rem;
+    }
+
+    [data-layout="phone"] header .brand-logo-area { gap: 0.55rem; min-width: 0; }
+    [data-layout="phone"] header .school-logo-wrap { width: 34px; height: 34px; flex: 0 0 34px; }
+    [data-layout="phone"] header .school-logo-fallback { width: 34px; height: 34px; font-size: 1.1rem; border-radius: 9px; }
+    [data-layout="phone"] header .brand-text h1 { font-size: 1rem; letter-spacing: 0.35px; }
+    [data-layout="phone"] header .brand-text p { display: none; }
+    [data-layout="phone"] .layout-switch { grid-row: 1; grid-column: 2; }
+    [data-layout="phone"] .quick-search { grid-row: 2; grid-column: 1; min-width: 0; }
+    [data-layout="phone"] .quick-search input,
+    [data-layout="phone"] .quick-search input:focus { width: 100%; font-size: 1rem; min-height: 44px; }
+
+    [data-layout="phone"] .nav-actions { grid-row: 2; grid-column: 2; justify-self: end; }
+    [data-layout="phone"] .nav-actions > :not(#soundToggleBtn) { display: none; }
+    [data-layout="phone"] #soundToggleBtn { min-height: 44px; padding: 0.45rem 0.65rem; font-size: 0.8rem; }
+    [data-layout="phone"]:not([data-page="home-view"]) .quick-search,
+    [data-layout="phone"]:not([data-page="home-view"]) .nav-actions { display: none; }
+
+    [data-layout="phone"] main { max-width: 32rem; padding: 1rem 1rem 2.5rem; }
+    [data-layout="phone"] .hero-banner {
+      padding: 1.15rem 1rem;
+      margin-bottom: 0.8rem;
+      border-radius: 16px;
+      text-align: left;
+    }
+    [data-layout="phone"] .hero-title { font-size: 1.45rem; margin: 0; }
+    [data-layout="phone"] .hero-banner::after,
+    [data-layout="phone"] .hero-tags,
+    [data-layout="phone"] .hero-desc,
+    [data-layout="phone"] .hero-stats { display: none; }
+
+    [data-layout="phone"] .phone-shortcuts {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.35rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .phone-shortcuts a {
+      display: grid;
+      place-items: center;
+      min-height: 44px;
+      padding: 0.35rem 0.2rem;
+      border: 1px solid var(--border-card-hover);
+      border-radius: 9px;
+      color: var(--gold-light);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    [data-layout="phone"] .module-group,
+    [data-layout="phone"] .yazili-section-wrapper { scroll-margin-top: 8rem; }
+    [data-layout="phone"] .module-group { margin-bottom: 1.45rem; }
+    [data-layout="phone"] .module-header { margin-bottom: 0.65rem; padding-bottom: 0.5rem; }
+    [data-layout="phone"] .module-title-wrap h2 { font-size: 1.15rem; }
+    [data-layout="phone"] .module-title-wrap p,
+    [data-layout="phone"] .module-badge-num,
+    [data-layout="phone"] .module-header > .card-badge { display: none; }
+    [data-layout="phone"] .grid-3 { grid-template-columns: minmax(0, 1fr); gap: 0.45rem; }
+
+    [data-layout="phone"] .cat-card {
+      display: grid;
+      grid-template-columns: 38px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 0.65rem;
+      min-height: 64px;
+      padding: 0.65rem 0.75rem;
+      border-radius: 12px;
+      box-shadow: none;
+    }
+    [data-layout="phone"] .cat-card[hidden] { display: none; }
+    [data-layout="phone"] .cat-card::before { display: none; }
+    [data-layout="phone"] .cat-card:hover,
+    [data-layout="phone"] .cat-card:hover .card-icon,
+    [data-layout="phone"] .cat-card:hover .card-arrow { transform: none; }
+    [data-layout="phone"] .card-top { margin: 0; }
+    [data-layout="phone"] .card-icon { width: 38px; height: 38px; border-radius: 10px; font-size: 1.05rem; }
+    [data-layout="phone"] .card-body h3 { font-family: inherit; font-size: 0.98rem; margin: 0; }
+    [data-layout="phone"] .card-body p,
+    [data-layout="phone"] .card-top .card-badge,
+    [data-layout="phone"] .card-tags { display: none; }
+    [data-layout="phone"] .phone-test-count { display: block; color: var(--text-sub); font-size: 0.78rem; margin-top: 0.15rem; }
+    [data-layout="phone"] .card-footer { padding: 0; border-top: 0; }
+    [data-layout="phone"] .card-arrow { width: 24px; height: 24px; background: transparent; }
+
+    [data-layout="phone"] .view-top-bar {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.75rem;
+    }
+    [data-layout="phone"] .view-title-wrap { text-align: left; }
+    [data-layout="phone"] .view-title-wrap h2 { font-size: 1.2rem; line-height: 1.35; }
+    [data-layout="phone"] .view-title-wrap p { margin-top: 0.22rem; }
+    [data-layout="phone"] .view-tabs { flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.65rem; }
+    [data-layout="phone"] .tab-btn { min-height: 44px; padding: 0.45rem 0.65rem; white-space: normal; }
+
+    [data-layout="phone"] .quiz-container,
+    [data-layout="phone"] .topic-card,
+    [data-layout="phone"] .game-arena,
+    [data-layout="phone"] .yazili-master-card { padding: 0.9rem; border-radius: 14px; }
+
+    [data-layout="phone"] .test-list,
+    [data-layout="phone"] .options-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+    [data-layout="phone"] .character-grid,
+    [data-layout="phone"] .yazili-master-grid { grid-template-columns: minmax(0, 1fr); gap: 0.7rem; }
+
+    [data-layout="phone"] .game-stats-bar {
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      padding: 0.65rem 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+    [data-layout="phone"] .game-stat { gap: 0.35rem; font-size: 0.86rem; }
+    [data-layout="phone"] .word-display-box { padding: 1rem 0.75rem; margin-bottom: 0.9rem; }
+    [data-layout="phone"] .target-word { font-size: 1.45rem; }
+    [data-layout="phone"] .fast-decision-wrap { gap: 0.55rem; }
+    [data-layout="phone"] .btn-tf { padding: 0.75rem 0.4rem; font-size: 1rem; }
+
+    [data-layout="phone"] .question-header { gap: 0.5rem; }
+    [data-layout="phone"] .question-text { font-size: 1rem; margin-bottom: 0.9rem; }
+    [data-layout="phone"] .question-passage {
+      padding: 0.65rem 0.75rem;
+      margin-bottom: 0.85rem;
+      font-style: normal;
+    }
+    [data-layout="phone"] .quiz-options { gap: 0.45rem; margin-bottom: 0.9rem; }
+    [data-layout="phone"] .quiz-opt-btn,
+    [data-layout="phone"] .game-btn { min-height: 48px; padding: 0.6rem 0.7rem; gap: 0.55rem; font-size: 0.95rem; }
+    [data-layout="phone"] .btn-back,
+    [data-layout="phone"] .btn-quiz-action { min-height: 44px; }
+    [data-layout="phone"] #btnNextQuestion { width: 100%; justify-content: center; }
+
+    [data-layout="phone"] .yazili-section-wrapper { margin-top: 2rem; padding-top: 1rem; }
+    [data-layout="phone"] .yazili-master-card h3 { font-size: 1.15rem; }
+    [data-layout="phone"] .yazili-master-card p.sub,
+    [data-layout="phone"] .sub-cat-desc,
+    [data-layout="phone"] .sub-cat-badge { display: none; }
+    [data-layout="phone"] .sub-cat-item { min-height: 48px; padding: 0.65rem 0.7rem; }
+    [data-layout="phone"] .sub-cat-title { font-size: 0.9rem; }
+    [data-layout="phone"] .yazili-modal { padding: 0.65rem; }
+    [data-layout="phone"] .yazili-modal-content { max-width: 30rem; margin: 0.5rem auto; padding: 3.5rem 1rem 1rem; }
+    [data-layout="phone"] .modal-close-btn { top: 0.5rem; right: 0.5rem; width: 44px; height: 44px; }
+
+    [data-layout="phone"] footer { padding: 1.5rem 1rem; }
+    [data-layout="phone"] .footer-content { max-width: 30rem; }
+    [data-layout="phone"] .footer-credit-badge { flex-wrap: wrap; justify-content: center; border-radius: 14px; }
   </style>
 </head>
 <body>
@@ -1133,7 +1389,7 @@
   <!-- Header -->
   <header>
     <div class="nav-container">
-      <div class="brand-logo-area" onclick="showView('home-view')">
+      <a class="brand-logo-area" href="#home-view" onclick="showView('home-view'); return false;">
         <div class="school-logo-wrap">
           <img id="mainLogoImg" class="school-logo-img" alt="Okul Logosu">
           <div id="mainLogoFallback" class="school-logo-fallback">H</div>
@@ -1142,11 +1398,11 @@
           <h1>HEŞKAL EDEBİYAT SİTESİ</h1>
           <p>11. Sınıf Maarif Modeli • TYT & AYT Platformu</p>
         </div>
-      </div>
+      </a>
 
       <div class="quick-search">
         <i class="fa-solid fa-magnifying-glass"></i>
-        <input type="text" id="searchInput" placeholder="Konu, kural, test ara..." onkeyup="filterCards()">
+        <input type="text" id="searchInput" aria-label="Konu, kural veya test ara" placeholder="Konu, kural, test ara..." oninput="filterCards()">
       </div>
 
       <div class="nav-actions">
@@ -1162,6 +1418,21 @@
         </button>
         <button class="btn-nav" onclick="showView('home-view')">
           <i class="fa-solid fa-house"></i> Ana Sayfa
+        </button>
+      </div>
+
+      <div class="layout-switch" role="group" aria-label="Sayfa görünümü">
+        <button type="button" class="layout-button" data-layout-choice="phone" onclick="chooseLayout('phone')" aria-label="Telefon görünümü" title="Telefon görünümü" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="6.5" y="2.5" width="11" height="19" rx="2"></rect>
+            <path d="M11 18.5h2"></path>
+          </svg>
+        </button>
+        <button type="button" class="layout-button" data-layout-choice="desktop" onclick="chooseLayout('desktop')" aria-label="Bilgisayar görünümü" title="Bilgisayar görünümü" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2.5" y="3.5" width="19" height="13" rx="2"></rect>
+            <path d="M12 16.5v4m-4 0h8"></path>
+          </svg>
         </button>
       </div>
     </div>
@@ -1200,6 +1471,13 @@
         </div>
       </div>
 
+      <nav class="phone-shortcuts" aria-label="Bölümler">
+        <a href="#group-11-maarif">Maarif</a>
+        <a href="#group-tyt-turkce">TYT</a>
+        <a href="#group-ayt-edebiyat">AYT</a>
+        <a href="#yazili-merkezi">Yazılı</a>
+      </nav>
+
       <!-- ==================== 1. MODÜL: 11. SINIF MAARİF MODELİ (3 Kart) ==================== -->
       <div class="module-group" id="group-11-maarif">
         <div class="module-header">
@@ -1215,7 +1493,7 @@
 
         <div class="grid-3">
           <!-- 11. Sınıf Maarif Konu Anlatımı -->
-          <div class="cat-card" onclick="showView('maarif-konu-view')">
+          <div class="cat-card" role="button" tabindex="0" onclick="showView('maarif-konu-view')">
             <div class="card-top">
               <div class="card-icon icon-bordo"><i class="fa-solid fa-book-open-reader"></i></div>
               <span class="card-badge badge-bordo">Detaylı Konu Rehberi</span>
@@ -1235,7 +1513,7 @@
           </div>
 
           <!-- 11. Sınıf Maarif Oyunları -->
-          <div class="cat-card" onclick="showView('maarif-oyun-view')">
+          <div class="cat-card" role="button" tabindex="0" onclick="showView('maarif-oyun-view')">
             <div class="card-top">
               <div class="card-icon icon-bordo"><i class="fa-solid fa-masks-theater"></i></div>
               <span class="card-badge badge-bordo">30 Soru • Tiyatro Arenası</span>
@@ -1255,13 +1533,14 @@
           </div>
 
           <!-- 11. Sınıf Maarif Testleri -->
-          <div class="cat-card" onclick="showTestList('11-sinif-full')">
+          <div class="cat-card" role="button" tabindex="0" onclick="showTestList('11-sinif-full')">
             <div class="card-top">
               <div class="card-icon icon-bordo"><i class="fa-solid fa-clipboard-check"></i></div>
               <span class="card-badge badge-bordo">250 Soru • 5 Test</span>
             </div>
             <div class="card-body">
               <h3>11. Sınıf Maarif Kazanım Testi</h3>
+              <span class="phone-test-count">5 test · 250 soru</span>
               <p>Dört temadan açıklamalı sorular içeren, 50’şer soruluk beş kazanım testi.</p>
             </div>
             <div class="card-footer">
@@ -1291,7 +1570,7 @@
 
         <div class="grid-3">
           <!-- TYT Konu Anlatımı -->
-          <div class="cat-card" onclick="showView('tyt-konu-view')">
+          <div class="cat-card" role="button" tabindex="0" onclick="showView('tyt-konu-view')">
             <div class="card-top">
               <div class="card-icon icon-navy"><i class="fa-solid fa-feather-pointed"></i></div>
               <span class="card-badge badge-navy">A'dan Z'ye Dil Bilgisi</span>
@@ -1311,7 +1590,7 @@
           </div>
 
           <!-- TYT Oyun Arenası -->
-          <div class="cat-card" onclick="showView('tyt-oyun-view')">
+          <div class="cat-card" role="button" tabindex="0" onclick="showView('tyt-oyun-view')">
             <div class="card-top">
               <div class="card-icon icon-navy"><i class="fa-solid fa-gamepad"></i></div>
               <span class="card-badge badge-navy">70 Soru • Oyun Arenası</span>
@@ -1331,13 +1610,14 @@
           </div>
 
           <!-- TYT Test & Soru Bankası -->
-          <div class="cat-card" onclick="showTestList('tyt-full-test')">
+          <div class="cat-card" role="button" tabindex="0" onclick="showTestList('tyt-full-test')">
             <div class="card-top">
               <div class="card-icon icon-navy"><i class="fa-solid fa-pen-nib"></i></div>
               <span class="card-badge badge-navy">250 Soru • 5 Test</span>
             </div>
             <div class="card-body">
               <h3>TYT Dil Bilgisi & Paragraf Soru Bankası</h3>
+              <span class="phone-test-count">5 test · 250 soru</span>
               <p>Dil bilgisi, yazım, noktalama ve anlam konularında 50’şer soruluk beş açıklamalı test.</p>
             </div>
             <div class="card-footer">
@@ -1367,7 +1647,7 @@
 
         <div class="grid-3">
           <!-- AYT Konu Anlatımı -->
-          <div class="cat-card" onclick="showView('ayt-konu-view')">
+          <div class="cat-card" role="button" tabindex="0" onclick="showView('ayt-konu-view')">
             <div class="card-top">
               <div class="card-icon icon-gold"><i class="fa-solid fa-scroll"></i></div>
               <span class="card-badge badge-gold">Dönemler & Akımlar</span>
@@ -1387,7 +1667,7 @@
           </div>
 
           <!-- AYT Bilgilendirici Oyun Arenası (Yeni 2 Farklı Oyun) -->
-          <div class="cat-card" onclick="showView('ayt-oyun-view')">
+          <div class="cat-card" role="button" tabindex="0" onclick="showView('ayt-oyun-view')">
             <div class="card-top">
               <div class="card-icon icon-gold"><i class="fa-solid fa-brain"></i></div>
               <span class="card-badge badge-gold">60 Soru • Bilgi Oyunları</span>
@@ -1407,13 +1687,14 @@
           </div>
 
           <!-- AYT Test & Deneme -->
-          <div class="cat-card" onclick="showTestList('ayt-full-test')">
+          <div class="cat-card" role="button" tabindex="0" onclick="showTestList('ayt-full-test')">
             <div class="card-top">
               <div class="card-icon icon-gold"><i class="fa-solid fa-trophy"></i></div>
               <span class="card-badge badge-gold">250 Soru • 5 Test</span>
             </div>
             <div class="card-body">
               <h3>AYT Edebiyat Soru Bankası</h3>
+              <span class="phone-test-count">5 test · 250 soru</span>
               <p>Edebiyat dönemleri, yazarlar, eserler ve edebî sanatlar üzerine 50’şer soruluk beş açıklamalı test.</p>
             </div>
             <div class="card-footer">
@@ -2111,6 +2392,7 @@
       const target = document.getElementById(viewId);
       if (target) {
         target.classList.add('active');
+        document.documentElement.dataset.page = viewId;
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
       if (viewId === 'ayt-oyun-view') initAytEserGame();
@@ -2140,8 +2422,7 @@
     function filterCards() {
       const q = document.getElementById('searchInput').value.toLowerCase().trim();
       document.querySelectorAll('.cat-card').forEach(card => {
-        const text = card.innerText.toLowerCase();
-        card.style.display = text.includes(q) ? 'flex' : 'none';
+        card.hidden = !card.textContent.toLowerCase().includes(q);
       });
     }
 
@@ -5491,6 +5772,9 @@
       } else {
         finishTest();
       }
+      if (document.documentElement.dataset.layout === 'phone') {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
     }
 
     function finishTest() {
@@ -5538,6 +5822,12 @@
       const modal = document.getElementById('yaziliModal');
       if (event.target === modal) closeYaziliModal();
     };
+
+    document.addEventListener('keydown', event => {
+      if (!event.target.matches('.cat-card') || !['Enter', ' '].includes(event.key)) return;
+      event.preventDefault();
+      event.target.click();
+    });
 
     window.addEventListener('DOMContentLoaded', () => {
       processSchoolLogo();
